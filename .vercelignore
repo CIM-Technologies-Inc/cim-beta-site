@@ -6,3 +6,4 @@ supabase
 node_modules
 .gitignore
 legal/*.docx
+DEPLOY_STEPS.md
