@@ -1,0 +1,15 @@
+{
+  "name": "cim-beta-site",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "CIM Revit Plugin + FusionEdge beta site (invitation only)",
+  "scripts": {
+    "build:manual": "python _src/build.py",
+    "build:legal": "node _src/build_legal.mjs",
+    "test": "node tools/test-gate.mjs"
+  },
+  "dependencies": {
+    "@vercel/functions": "latest"
+  }
+}

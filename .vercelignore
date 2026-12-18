@@ -1,2 +1,7 @@
 _src
 README.md
+SETUP.md
+tools
+supabase
+node_modules
+.gitignore
