@@ -1,0 +1,29 @@
+:root{--bg:#06251a;--bg2:#0b3a29;--panel:#12432f;--line:#2e8c63;--acc:#4cd982;--acc2:#a0ebbe;--txt:#ecf7f0;--mut:#aad7be;--gold:#f0c85a;--ink:#14513a;--warn:#f0c85a;--red:#ff8b7a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--txt);font:17px/1.65 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+h1,h2,h3,h4{line-height:1.2;margin:0}
+.btn{display:inline-block;padding:14px 30px;border-radius:999px;font-weight:700;border:2px solid var(--acc);transition:.2s;cursor:pointer;font-size:16px;font-family:inherit}
+.btn.pri{background:var(--acc);color:#052418}
+.btn.pri:hover{background:#7ff0a8;transform:translateY(-2px)}
+.btn.sec{color:var(--acc);background:transparent}
+.btn.sec:hover{background:rgba(76,217,130,.12)}
+nav.top{position:sticky;top:0;z-index:20;background:rgba(6,37,26,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(46,140,99,.35)}
+nav.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:20px}
+.logo{font-weight:800;letter-spacing:.08em;color:var(--acc);white-space:nowrap}
+.logo span{color:var(--txt);font-weight:600;letter-spacing:0}
+nav.top ul{display:flex;gap:24px;list-style:none;margin:0;padding:0;font-weight:600;color:var(--mut);font-size:15px}
+nav.top ul a:hover,nav.top ul a.on{color:var(--acc)}
+nav.top .btn{padding:8px 20px;font-size:15px}
+section{padding:84px 0}
+.alt{background:var(--bg2)}
+.head{text-align:center;max-width:780px;margin:0 auto 48px}
+.head h2{font-size:clamp(30px,4vw,44px);font-weight:800}
+.head p{color:var(--mut);margin:14px 0 0;font-size:18px}
+.eyebrow{color:var(--acc);font-weight:700;letter-spacing:.14em;font-size:13px;margin-bottom:14px;text-transform:uppercase}
+footer.foot{padding:34px 0;color:#7fae96;font-size:14px;text-align:center;border-top:1px solid rgba(46,140,99,.3)}
+footer.foot a{color:var(--acc2);text-decoration:underline}
+@media(max-width:900px){nav.top ul{display:none}section{padding:60px 0}}

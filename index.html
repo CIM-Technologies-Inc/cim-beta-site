@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join the Beta | CIM Revit Plugin + FusionEdge Catalog</title>
+<meta name="description" content="We are inviting construction firms that use Revit to beta test the CIM Revit Plugin and the FusionEdge catalog: real tile layouts, multi-coat paint systems and live quantities, straight from the model.">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.hero{background:radial-gradient(900px 500px at 78% 40%,rgba(76,217,130,.28),transparent 70%),linear-gradient(135deg,#052016,#0f5239);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:20px;align-items:center;padding-top:56px;padding-bottom:56px}
+.badge{display:inline-block;border:1px solid var(--line);background:rgba(76,217,130,.1);color:var(--acc2);border-radius:999px;padding:5px 16px;font-size:14px;font-weight:600;margin-bottom:18px}
+.hero h1{font-size:clamp(36px,4.8vw,60px);font-weight:800}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero p.lead{font-size:20px;color:#bfe6ce;max-width:560px;margin:22px 0 30px}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap}
+.hero small{display:block;margin-top:18px;color:var(--mut);font-size:14px}
+.stage{position:relative}
+.stage img{width:100%;display:block;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45));animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+.card{position:absolute;left:-2%;bottom:6%;width:min(250px,44%);background:#fff;color:#14302a;border-radius:18px;padding:12px;box-shadow:0 20px 40px rgba(0,0,0,.4);animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translate(8px,-8px)}}
+.card .sw{height:84px;border-radius:10px;background:linear-gradient(#0f5239 0 0) 0 50%/100% 3px no-repeat,linear-gradient(90deg,transparent calc(25% - 1.5px),#0f5239 0 calc(25% + 1.5px),transparent 0 calc(50% - 1.5px),#0f5239 0 calc(50% + 1.5px),transparent 0 calc(75% - 1.5px),#0f5239 0 calc(75% + 1.5px),transparent 0),#2a9768}
+.card b{display:block;margin-top:10px;font-size:15px}
+.card .r{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#5f8574}
+.card .pill{background:var(--acc);color:#052418;border-radius:999px;padding:3px 12px;font-weight:700}
+.status{background:#0d3a28;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0;font-size:16px}
+.status .wrap{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.status b{color:var(--gold)}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:28px 24px}
+.tile h3{font-size:21px;margin-bottom:8px}
+.tile p{margin:0;color:var(--mut);font-size:15.5px}
+.tile .ico{font-size:30px;margin-bottom:10px;color:var(--acc)}
+.tile.hover{transition:.25s}.tile.hover:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,.35);border-color:var(--acc)}
+/* comparison */
+.cmp{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:20px;overflow:hidden;font-size:15.5px}
+.cmp th,.cmp td{padding:14px 18px;text-align:left;vertical-align:top;border-bottom:1px solid rgba(46,140,99,.4)}
+.cmp th{background:#0f5239;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.cmp th:last-child{color:var(--acc)}
+.cmp td:first-child{font-weight:700;color:var(--acc2);width:24%}
+.cmp td:nth-child(2){color:#c9a9a0;width:34%}
+.cmp td:last-child{background:rgba(76,217,130,.07);color:#e0f5e8}
+.cmp tr:last-child td{border-bottom:0}
+.note{color:var(--mut);font-size:14.5px;margin-top:14px}
+/* features */
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin-bottom:76px}
+.feat:last-child{margin-bottom:0}
+.feat.rev .txt{order:2}
+.feat h3{font-size:clamp(26px,3vw,34px);font-weight:800;margin-bottom:14px}
+.feat p{color:#cfe9d9}
+.ticks{list-style:none;padding:0;margin:16px 0 0}
+.ticks li{padding-left:32px;position:relative;margin-bottom:11px;color:#d6efe0}
+.ticks li:before{content:"";position:absolute;left:0;top:7px;width:17px;height:17px;border-radius:5px;background:var(--acc)}
+.ticks li:after{content:"";position:absolute;left:6px;top:10px;width:4px;height:8px;border:solid #052418;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.vis{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:20px;box-shadow:0 24px 50px rgba(0,0,0,.35)}
+.pats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;text-align:center;font-size:12.5px;font-weight:700}
+.pats .pbox{overflow:hidden;border-radius:10px;margin-bottom:6px}
+.pats i{display:block;aspect-ratio:1;background-color:#1d7a54}
+.p1{background-image:linear-gradient(#0b3a29 3px,transparent 3px),linear-gradient(90deg,#0b3a29 3px,transparent 3px);background-size:25% 20%}
+.p2{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M0 0H40M0 20H40M0 0V20M20 20V40' stroke='%230b3a29' stroke-width='3' fill='none'/%3E%3C/svg%3E");background-size:25% 25%}
+.p3{background-image:repeating-linear-gradient(45deg,#0b3a29 0 3px,transparent 3px 22px),repeating-linear-gradient(-45deg,#0b3a29 0 3px,transparent 3px 22px)}
+.p4{background-image:repeating-linear-gradient(60deg,#0b3a29 0 3px,transparent 3px 16px),repeating-linear-gradient(-60deg,#0b3a29 0 3px,transparent 3px 16px)}
+.p5{background-image:linear-gradient(#0b3a29 3px,transparent 3px),linear-gradient(90deg,#0b3a29 3px,transparent 3px);background-size:22% 22%;transform:rotate(30deg) scale(.8)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;padding:18px 6px}.chips span{background:#0b3a29;border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-weight:700;color:#d6efe0}.chips span.on{background:var(--acc);color:#052418;border-color:var(--acc)}.chips i{color:var(--acc);font-style:normal;font-size:20px}
+.vis .cap{margin:14px 0 0;color:var(--mut);font-size:14px;text-align:center}
+.layers{display:flex;flex-direction:column;gap:6px}
+.layer{display:flex;align-items:center;gap:12px}
+.layer .bar{flex:0 0 52%;padding:14px;border-radius:8px;color:#06251a;font-weight:700;text-align:center;font-size:15px}
+.layer .out{flex:1;background:#0b3a29;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:14px;color:#d6efe0}
+.sched{background:#fff;color:#1b2b24;border-radius:18px;padding:20px}
+.sched header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.sched h4{color:var(--ink);font-size:19px}
+.tag{background:#def7e8;color:var(--ink);font-size:12px;font-weight:700;border-radius:999px;padding:4px 12px}
+.sched table{width:100%;border-collapse:collapse;font-size:14.5px}
+.sched th{background:var(--ink);color:#fff;text-align:left;padding:8px 10px;font-size:12.5px}
+.sched td{padding:9px 10px}.sched tr:nth-child(even) td{background:#e8f5ee}
+.sched td:first-child{font-weight:700}.sched td:last-child{color:#1f7a55;font-weight:700}
+.reg{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:6px;aspect-ratio:16/10}
+.reg div{border-radius:8px;display:grid;place-items:center;font-weight:700;font-size:14px;color:#06251a}
+.reg .a{grid-row:1/3;background:#4cd982}.reg .b{background:#a0ebbe}.reg .c{background:#f0c85a}
+/* measure */
+.measure{width:100%;border-collapse:collapse}
+.measure th,.measure td{padding:14px 18px;text-align:left;border-bottom:1px solid rgba(46,140,99,.4);vertical-align:top}
+.measure th{color:var(--acc);font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+.measure td:first-child{font-weight:700;color:var(--acc2);width:32%}
+/* catalog */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:34px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px;text-align:center}
+.stat b{display:block;font-size:42px;color:var(--acc);line-height:1.1}
+.stat span{color:var(--mut);font-size:15px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.plan{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px;position:relative}
+.plan.best{border:2px solid var(--acc)}
+.plan.best:before{content:"Most popular";position:absolute;top:-13px;left:20px;background:var(--acc);color:#052418;font-weight:800;font-size:12px;border-radius:999px;padding:3px 14px}
+.plan h4{font-size:20px;margin-bottom:6px}.plan p{margin:0;color:var(--mut);font-size:15px}
+/* timeline */
+.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:26px 22px}
+.step:before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--acc);color:#052418;font-weight:800;font-size:20px;margin-bottom:14px}
+.step h3{font-size:20px;margin-bottom:6px}.step p{margin:0;color:var(--mut);font-size:15px}
+.box{border-radius:22px;padding:28px}
+.box.ask{background:var(--panel);border:1px solid var(--line)}
+.box.give{background:linear-gradient(160deg,#17563b,var(--panel));border:1px solid var(--acc)}
+.box.limit{background:#2b2a14;border:1px solid #7a6a20}
+.box h3{font-size:24px;margin-bottom:14px}
+.box.limit h3{color:var(--gold)}
+.box ul{margin:0;padding-left:20px;color:#d6efe0}
+.box li{margin-bottom:9px}
+/* faq */
+details{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 22px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:700;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:14px}
+summary::after{content:"+";color:var(--acc);font-size:24px;line-height:1}
+details[open] summary::after{content:"\2013"}
+details p{color:var(--mut);margin:12px 0 0}
+/* join */
+.final{background:radial-gradient(700px 300px at 50% 0,rgba(76,217,130,.3),transparent 70%),linear-gradient(135deg,#0f5239,#052016)}
+form.join{max-width:820px;margin:0 auto;background:rgba(6,37,26,.7);border:1px solid var(--line);border-radius:24px;padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+form.join label{display:block;font-size:14px;font-weight:600;color:var(--acc2);margin-bottom:6px}
+form.join input,form.join select,form.join textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#0b3a29;color:var(--txt);font:inherit;font-size:16px}
+form.join .full{grid-column:1/3}
+form.join input:focus,form.join select:focus,form.join textarea:focus{outline:2px solid var(--acc)}
+form.join .actions{grid-column:1/3;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+form.join .fine{color:var(--mut);font-size:14px}
+@media(max-width:960px){.hero .wrap,.feat,.grid2{grid-template-columns:1fr}.feat.rev .txt{order:0}.grid4,.tl{grid-template-columns:1fr 1fr}.grid3,.plans,.stats{grid-template-columns:1fr}.stage{max-width:520px;margin:0 auto}.cmp td:nth-child(2){display:none}.cmp th:nth-child(2){display:none}}
+@media(max-width:600px){.grid4,.tl{grid-template-columns:1fr}form.join{grid-template-columns:1fr}form.join .full,form.join .actions{grid-column:1}.pats{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<nav class="top"><div class="wrap">
+ <a href="#top" class="logo">CIM <span>Revit Plugin + FusionEdge</span></a>
+ <ul><li><a href="#why">Why it matters</a></li><li><a href="#features">Features</a></li><li><a href="#catalog">FusionEdge</a></li><li><a href="#beta">The beta</a></li><li><a href="manual.html">User manual</a></li></ul>
+ <a href="#join" class="btn pri">Join the beta</a>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+ <div>
+  <span class="badge">Beta invitation &middot; Revit 2025 and 2026</span>
+  <h1>Help us build the Revit tool that <em>tiles, paints and counts</em> for you.</h1>
+  <p class="lead">We are inviting construction firms that work in Revit to test the CIM Revit Plugin and the FusionEdge catalog on real work, and tell us honestly what helps, what breaks and what is missing.</p>
+  <div class="cta"><a class="btn pri" href="#join">Apply to join</a><a class="btn sec" href="manual.html">Read the user manual</a></div>
+  <small>Free to apply. Terms are explained in full before you commit.</small>
+ </div>
+ <div class="stage">
+  <img src="assets/room.png" alt="Isometric room with a tiled floor and a green tiled wall, generated by the CIM plugin">
+  <div class="card" aria-hidden="true"><div class="sw"></div><b>Emerald Gloss 30x60</b><div class="r"><span>FusionEdge product</span><span class="pill">Drag</span></div></div>
+ </div>
+</div></header>
+
+<div class="status"><div class="wrap">
+ <b>Where we honestly are:</b>
+ <span>The plugin is a pre-beta build. It has been tested by our own team, but not on your projects, your families or your standards. That is exactly why we need you.</span>
+</div></div>
+
+<section id="why"><div class="wrap">
+ <div class="head"><h2>Finishes are where time and money quietly leak</h2><p>Revit is excellent at geometry. It was not built to lay tile the way a tiler does, or to price a paint system the way an estimator does. Most teams bridge that gap by hand.</p></div>
+ <div class="grid4">
+  <div class="tile hover"><div class="ico">&#9638;</div><h3>Flat finishes</h3><p>Tile is often a surface pattern: it looks right in a view but is not countable pieces with real cuts at the edges.</p></div>
+  <div class="tile hover"><div class="ico">&#9776;</div><h3>Takeoffs in spreadsheets</h3><p>Tiles, grout, adhesive, primer and paint are re-counted outside the model, then re-counted again after every change.</p></div>
+  <div class="tile hover"><div class="ico">&#9729;</div><h3>Specs live elsewhere</h3><p>Sizes, coverage and prices sit in PDFs and supplier sites, and get retyped into the model.</p></div>
+  <div class="tile hover"><div class="ico">&#8635;</div><h3>Changes mean rework</h3><p>Move a wall or change a tile and someone redoes the layout and the quantities.</p></div>
+ </div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+ <div class="head"><h2>Revit alone, or Revit with CIM and FusionEdge</h2><p>What changes in day-to-day work. This is our design intent. The beta is how we find out how well it holds up on your projects.</p></div>
+ <table class="cmp">
+  <thead><tr><th>Task</th><th>Revit alone (typical)</th><th>With CIM + FusionEdge</th></tr></thead>
+  <tbody>
+   <tr><td>Show a tile layout</td><td>Material surface pattern or hand-built geometry. Looks like tile, but pieces are not countable.</td><td>Real tile pieces with grout, whole and cut, from the tile's actual size.</td></tr>
+   <tr><td>Change pattern, angle or start point</td><td>Redraw or re-adjust by hand.</td><td>Pick a pattern, drag an angle slider (0 to 360), set the origin to a corner or point, and the layout regenerates.</td></tr>
+   <tr><td>Mixed finishes on one surface</td><td>Split the host or model separate pieces manually.</td><td>Crop, split, merge and copy finishes by region, with tile and paint exclusive per region.</td></tr>
+   <tr><td>Specify a paint system</td><td>One paint material per face; primer, putty and coats live in notes.</td><td>A multi-coat system per surface, every coat written to parameters for the schedule.</td></tr>
+   <tr><td>Get product data into the model</td><td>Look up, copy, retype.</td><td>Drag the product from FusionEdge. Size, image, price and coverage come with it.</td></tr>
+   <tr><td>Quantities and cost</td><td>Manual takeoff or spreadsheet, redone after changes.</td><td>Live Tile and Paint schedules: pieces, grout, adhesive, primer, liters, packs and estimated cost.</td></tr>
+   <tr><td>Ceiling mouldings</td><td>Model sweeps by hand, measure lengths manually.</td><td>Pick a ceiling and a profile; cornice is placed with lengths and pieces needed.</td></tr>
+   <tr><td>Reuse a setup</td><td>Copy-paste elements and re-specify.</td><td>Copy and paste a finish between surfaces; save tile and paint presets to share with the team.</td></tr>
+  </tbody>
+ </table>
+ <p class="note">Native Revit can do some of these things in other ways, and every firm has its own workflow. Tell us where our comparison is wrong for you.</p>
+</div></section>
+
+<section id="features"><div class="wrap">
+ <div class="head"><h2>What you will be testing</h2><p>Six areas, each documented step by step in the <a href="manual.html" style="color:var(--acc);text-decoration:underline">user manual</a>.</p></div>
+
+ <div class="feat">
+  <div class="txt"><div class="eyebrow">Tile Tool</div><h3>Real tiles, laid like a tiler would</h3>
+   <p>Drop a tile product on a floor, wall or column and get individual pieces with grout, whole and cut, in the right orientation.</p>
+   <ul class="ticks"><li>Stacked, Running Bond, Diagonal, Herringbone and Chevron</li><li>Any pattern angle from 0 to 360 degrees</li><li>Set the layout origin on a floor or wall, with corner and center presets</li><li>Per-tile shift, rotate and replace of the texture</li><li>Arrays are saved inside the Revit project</li></ul></div>
+  <div class="vis"><div class="pats">
+   <div><div class="pbox"><i class="p1"></i></div>Stacked</div><div><div class="pbox"><i class="p2"></i></div>Running Bond</div><div><div class="pbox"><i class="p3"></i></div>Herringbone</div><div><div class="pbox"><i class="p4"></i></div>Chevron</div><div><div class="pbox"><i class="p5"></i></div>Any angle</div></div>
+   <p class="cap">Illustration of pattern families</p></div>
+ </div>
+
+ <div class="feat rev">
+  <div class="txt"><div class="eyebrow">Paint Tool</div><h3>Paint as a system, not a single color</h3>
+   <p>Build the coats a specification calls for: primer, putty, skim coat, finish. Show one on the surface and keep every coat in the data.</p>
+   <ul class="ticks"><li>Standard sections auto-fill from FusionEdge; Custom sections are typed</li><li>Color or image, with images tiled seamlessly to fill the surface</li><li>Each painted surface gets its own material</li><li>Per-face column paint, and walls, floors, ceilings and roofs</li><li>Save and share coating presets as files</li></ul></div>
+  <div class="vis"><div class="layers">
+   <div class="layer"><div class="bar" style="background:#4cd982">Finish coat</div><div class="out">Coverage, coats, liters, packs</div></div>
+   <div class="layer"><div class="bar" style="background:#a0ebbe">Skim coat / putty</div><div class="out">Consumption in kg per m&sup2;</div></div>
+   <div class="layer"><div class="bar" style="background:#f0c85a">Primer</div><div class="out">Liters from coverage</div></div>
+   <div class="layer"><div class="bar" style="background:#8a8f8c;color:#fff">Substrate</div><div class="out">Wall, floor, ceiling, column</div></div></div>
+   <p class="cap">Each layer is estimated by the method that suits it</p></div>
+ </div>
+
+ <div class="feat">
+  <div class="txt"><div class="eyebrow">Region Tools</div><h3>Different finishes on one surface</h3>
+   <p>Real rooms are not uniform. Divide a surface and treat each part differently, then put it back together.</p>
+   <ul class="ticks"><li>Crop with numeric sliders, then Split Region to make it permanent</li><li>Merge regions, tile with tile, paint with paint, or mixed</li><li>Make one region bare, or Clear Split to restore the whole surface</li><li>Copy a finish and Paste it to one or many surfaces</li></ul></div>
+  <div class="vis"><div class="reg"><div class="a">Tile</div><div class="b">Paint</div><div class="c">Bare</div></div><p class="cap">One wall, three regions</p></div>
+ </div>
+
+ <div class="feat rev">
+  <div class="txt"><div class="eyebrow">Estimators and schedules</div><h3>From model to bill of quantities</h3>
+   <p>Tile System and Paint System turn what you modeled into what you will order, layer by layer, with packs and cost.</p>
+   <ul class="ticks"><li>Tile, adhesive, grout, screed, waterproofing, primer, sealant, trims and more</li><li>Estimates by coverage, consumption or bed volume</li><li>Waste factors, pack sizes and prices roll into Revit schedules</li><li>Required-field checks stop silent zeros</li></ul></div>
+  <div class="vis"><div class="sched"><header><h4>Tile Schedule</h4><span class="tag">Illustrative example</span></header>
+   <table><thead><tr><th>Layer</th><th>Quantity</th><th>Order</th></tr></thead><tbody><tr><td>Finish tile</td><td>24.6 m&sup2;</td><td>412 pcs</td></tr><tr><td>Grout</td><td>11.8 kg</td><td>3 bags</td></tr><tr><td>Adhesive</td><td>98 kg</td><td>4 bags</td></tr><tr><td>Waterproofing</td><td>14 L</td><td>2 packs</td></tr></tbody></table></div></div>
+ </div>
+
+ <div class="feat">
+  <div class="txt"><div class="eyebrow">Cornice Tool</div><h3>Mouldings along the ceiling line</h3>
+   <p>Pick a ceiling and a profile. The tool finds the walls under its edges, places the cornice, wraps columns on the boundary and records lengths, pieces and cost.</p>
+   <ul class="ticks"><li>Adjust the length of a piece, or nudge the whole run up or down</li><li>Quantities measured from the room, with exact and rounded piece counts</li><li>Drag a cornice product from FusionEdge onto a ceiling</li></ul></div>
+  <div class="vis"><div class="chips"><span>Pick Ceiling</span><i>&rarr;</i><span>Choose profile</span><i>&rarr;</i><span>Set drop</span><i>&rarr;</i><span class="on">Apply</span><i>&rarr;</i><span>Nudge</span></div><p class="cap">Workflow at a glance</p></div>
+ </div>
+
+ <div class="feat rev">
+  <div class="txt"><div class="eyebrow">Accounts</div><h3>One sign-in for the whole team toolkit</h3>
+   <p>The plugin and FusionEdge share one CIM account. Plans are per product, so a firm unlocks only what it uses.</p>
+   <ul class="ticks"><li>Stay signed in between sessions</li><li>Keeps working through short network drops (offline grace window)</li><li>One active device per account</li><li>Subscription state is verified with signed tokens</li></ul></div>
+  <div class="vis"><div class="chips"><span>Plugin</span><span>FusionEdge</span><span class="on">Bundle</span></div><p class="cap">Three plans, one account</p></div>
+ </div>
+</div></section>
+
+<section class="alt" id="catalog"><div class="wrap">
+ <div class="head"><h2>The FusionEdge catalog: products that arrive with their data</h2><p>FusionEdge is CIM's online library of tile, paint, cornice and installation materials. Browsing is free. A plan is needed to drag products into Revit and to use the plugin tools.</p></div>
+ <div class="stats"><div class="stat"><b>48+</b><span>products across 4 material categories</span></div><div class="stat"><b>7+</b><span>brands you already specify</span></div><div class="stat"><b>1 drag</b><span>from catalog to Revit model</span></div></div>
+ <div class="grid2" style="margin-bottom:34px">
+  <div class="tile"><h3>What rides along with a drag</h3><p>Image, tile width and height, price, color and finish, coverage, pack size, grout color and category tags. The plugin fills the matching fields and, on Standard sections, keeps them read-only so specs stay trustworthy.</p></div>
+  <div class="tile"><h3>Safe by design</h3><p>Drop the wrong product on a layer (a tile onto an adhesive layer, say) and the plugin warns you. If you proceed, only the name and image are used, so a mismatch never injects wrong quantities.</p></div>
+ </div>
+ <div class="plans">
+  <div class="plan"><h4>FusionEdge</h4><p>The catalog and the drag-into-Revit palette.</p></div>
+  <div class="plan best"><h4>FusionEdge + Plugin</h4><p>The palette plus the full plugin toolset.</p></div>
+  <div class="plan"><h4>Revit Plugin</h4><p>The in-Revit tools, without the drag-in palette.</p></div>
+ </div>
+ <p class="note" style="text-align:center">Catalog figures are from the live site at the time of writing and will change. <a href="https://fusion-edge-front-catalog.vercel.app/" style="color:var(--acc);text-decoration:underline" target="_blank" rel="noopener">Browse the catalog</a>. Plan details for beta participants will be confirmed individually.</p>
+</div></section>
+
+<section id="measure"><div class="wrap">
+ <div class="head"><h2>Does it really make teams faster? Let us find out together.</h2><p>We believe it does. We have not yet measured it on real firm workflows, and we will not publish numbers we cannot back up. Beta testers help us measure it.</p></div>
+ <table class="measure">
+  <thead><tr><th>What we want to learn</th><th>How we will ask you to measure it</th></tr></thead>
+  <tbody>
+   <tr><td>Time to produce a tile or paint layout</td><td>Time one room or surface your usual way, then with CIM. A rough stopwatch is fine.</td></tr>
+   <tr><td>Quantity accuracy</td><td>Compare the plugin's schedule with your own takeoff for the same area and note any difference and why.</td></tr>
+   <tr><td>Effort after a design change</td><td>Count how many steps it takes to update layout and quantities after a change.</td></tr>
+   <tr><td>Fit with your standards</td><td>Tell us which layers, components, units or wording we got wrong for your practice.</td></tr>
+   <tr><td>Catalog usefulness</td><td>Which products, brands or data fields were missing when you needed them.</td></tr>
+  </tbody>
+ </table>
+</div></section>
+
+<section class="alt" id="beta"><div class="wrap">
+ <div class="head"><h2>The beta: our goal, our plan, and what we need from you</h2><p>We would rather be plain about this than oversell it.</p></div>
+ <div class="grid2" style="margin-bottom:28px">
+  <div class="tile"><h3>Our goal</h3><p>To learn whether the CIM Revit Plugin and FusionEdge genuinely save a construction team time and reduce errors on finishes, to find the bugs and gaps we cannot see from our own desks, and to decide what to build and fix before a wider release.</p></div>
+  <div class="tile"><h3>Our situation</h3><p>The plugin is a pre-beta build that runs on Revit 2025 and 2026. We cannot run Revit scenarios from every kind of project internally, so real projects are the missing test. Your feedback directly sets our priorities.</p></div>
+ </div>
+ <div class="tl">
+  <div class="step"><h3>Apply and onboard</h3><p>Tell us about your firm and projects. We confirm fit, set up accounts and send the installer and a short walkthrough.</p></div>
+  <div class="step"><h3>Try it on real work</h3><p>Use it on one or more real or sample rooms, following the user manual. Start small, then widen.</p></div>
+  <div class="step"><h3>Report as you go</h3><p>Send us issues, screenshots and the diagnostic log, and answer short check-in questions.</p></div>
+  <div class="step"><h3>Review together</h3><p>We share what we changed because of your feedback and agree what happens next.</p></div>
+ </div>
+ <p class="note" style="text-align:center;margin-bottom:34px">Exact dates and duration will be agreed with each participating firm.</p>
+ <div class="grid3">
+  <div class="box ask"><h3>What we ask of you</h3><ul><li>Test on at least one real or realistic area and keep working notes.</li><li>Follow the manual, then also try the way you really work.</li><li>Report problems with steps to reproduce, a screenshot, and the log file.</li><li>Compare quantities with your own takeoff and tell us the gaps.</li><li>Join short feedback check-ins.</li><li>Keep a backup of your model and treat results as unverified.</li></ul></div>
+  <div class="box give"><h3>What you can expect from us</h3><ul><li>Early access to the plugin and the FusionEdge palette.</li><li>A direct line to the people building it.</li><li>Fixes and answers quickly, and a clear record of what changed.</li><li>Your feedback shaping what we build next.</li><li>No surprises: commercial terms for beta participants will be confirmed in writing before you start.</li></ul></div>
+  <div class="box limit"><h3>What is not ready yet</h3><ul><li>It is pre-beta software. Do not rely on it as your only source of quantities.</li><li>Windows only. Revit 2025 and 2026.</li><li>Tiles are placed as Revit DirectShape elements, not native floors or walls.</li><li>Updates arrive as new installer builds; an in-plugin updater is not built yet.</li><li>Some catalog data fields that feed estimates are still being added. Where missing, you type values on a Custom layer.</li><li>Round columns with rigid cornice profiles are billed as an allowance.</li></ul></div>
+ </div>
+</div></section>
+
+<section id="faq"><div class="wrap" style="max-width:860px">
+ <div class="head"><h2>Questions we expect</h2></div>
+ <details><summary>Who are we looking for?</summary><p>Construction, fit-out and design-build companies that already use Revit for interiors, finishes or estimating, and are willing to try a new tool on real work and give candid feedback.</p></details>
+ <details><summary>Will it touch our existing models?</summary><p>It adds elements to the model (tile pieces, paint data, cornice) and stores settings inside the project. We recommend testing on a copy or a non-critical area first and keeping backups, as with any new add-in.</p></details>
+ <details><summary>Does it work with Revit 2024 or earlier?</summary><p>We currently support Revit 2025 and 2026 on Windows. If you use another version, tell us in your application so we can note the demand.</p></details>
+ <details><summary>What does it cost?</summary><p>Applying is free. Beta pricing and perks have not been finalized, and we will confirm them in writing before you start. The regular FusionEdge plans are shown on the catalog site.</p></details>
+ <details><summary>What happens to our data and feedback?</summary><p>We use your feedback and logs to fix and improve the product. We will not share your project content outside CIM. Please do not send confidential drawings; screenshots of a test area are enough. A formal confidentiality arrangement can be agreed if you need one.</p></details>
+ <details><summary>How do we learn to use it?</summary><p>Every feature is explained step by step in the <a href="manual.html" style="color:var(--acc);text-decoration:underline">user manual</a>, with what to expect and what to report. We also provide a short onboarding session.</p></details>
+ <details><summary>Can we stop at any time?</summary><p>Yes. Participation is voluntary, and you can withdraw whenever you like.</p></details>
+</div></section>
+
+<section class="final" id="join"><div class="wrap">
+ <div class="head"><h2>Apply to join the beta</h2><p>Tell us a little about your team. We will reply to confirm fit and next steps.</p></div>
+ <form class="join" id="joinForm">
+  <div><label for="f_company">Company</label><input id="f_company" required></div>
+  <div><label for="f_name">Your name</label><input id="f_name" required></div>
+  <div><label for="f_email">Work email</label><input id="f_email" type="email" required></div>
+  <div><label for="f_role">Your role</label><input id="f_role" placeholder="e.g. BIM manager, estimator"></div>
+  <div><label for="f_rev">Revit version</label><select id="f_rev"><option>Revit 2026</option><option>Revit 2025</option><option>Both</option><option>Other / not sure</option></select></div>
+  <div><label for="f_team">Team size using Revit</label><select id="f_team"><option>1 to 5</option><option>6 to 20</option><option>21 to 50</option><option>50+</option></select></div>
+  <div class="full"><label for="f_work">What kind of projects and finishes do you work on?</label><textarea id="f_work" rows="3"></textarea></div>
+  <div class="actions"><button class="btn pri" type="submit">Send application</button><span class="fine">This opens your email app with the details filled in. Nothing is sent until you press Send there.</span></div>
+ </form>
+</div></section>
+
+<footer class="foot"><div class="wrap">
+ &copy; 2026 CIM Technologies Inc. | FusionEdge, 706 SEDCCO 1 Building, 120 Rada cor. Legaspi St., Legaspi Village, Makati City<br>
+ Product names are the property of their respective owners. Features may change during the beta. <a href="manual.html">User manual</a>
+</div></footer>
+
+<script>
+document.getElementById('joinForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var v=function(i){return document.getElementById(i).value.trim()};
+  var body=['Company: '+v('f_company'),'Name: '+v('f_name'),'Email: '+v('f_email'),'Role: '+v('f_role'),'Revit version: '+v('f_rev'),'Team size: '+v('f_team'),'','Projects and finishes:',v('f_work')].join('\n');
+  location.href='mailto:hello@fusionedge.com?subject='+encodeURIComponent('Beta application: '+v('f_company'))+'&body='+encodeURIComponent(body);
+});
+</script>
+</body>
+</html>
