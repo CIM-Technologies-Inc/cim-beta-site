@@ -72,7 +72,7 @@ body{min-height:100vh;background:radial-gradient(900px 500px at 70% 10%,rgba(76,
   try{
    var r=await fetch('/api/accept',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:$('nm').value,title:$('ti').value,email:$('em').value,agree:c1.checked,authorized:c2.checked})});
    var d=await r.json();
-   if(r.ok&&d.ok){location.href=next;}else{$('msg').textContent=d.error||'Something went wrong.';ok.disabled=false;}
+   if(r.ok&&d.ok){location.href=next;}else{$('msg').textContent=(d.error||'Something went wrong.')+(d.ref?' (ref: '+d.ref+')':'');ok.disabled=false;}
   }catch(e){$('msg').textContent='Could not reach the server. Please try again.';ok.disabled=false;}
  };
  $('dec').onclick=function(){fetch('/api/logout',{method:'POST'}).then(function(){location.href='/login'})};
