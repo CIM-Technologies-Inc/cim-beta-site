@@ -9,7 +9,7 @@ Static site, no build step.
 - `vercel.json` - clean URLs (/manual instead of /manual.html)
 
 ## Deploy
-1. In Vercel: Add New > Project > import the repo, set **Root Directory** to `docs/beta-site`, Framework Preset **Other**, leave build command empty. Deploy.
+1. In Vercel: Add New > Project > import the repo, set **Root Directory** as the repo root, Framework Preset **Other**, leave build command empty. Deploy.
 2. Or from this folder with the CLI: `npx vercel --prod`.
 
 ## Before going live - confirm
