@@ -17,12 +17,16 @@ const PUBLIC = new Set(["/login", "/login.html", "/api/login", "/robots.txt", "/
 // Reachable after login but before accepting the NDA:
 const PRE_NDA = new Set(["/accept", "/accept.html", "/api/accept", "/api/me", "/api/logout", "/terms", "/terms.html"]);
 
+// Source files that must never be served as static downloads, even to invited users.
+const HIDDEN = [/^\/lib(\/|$)/, /^\/legal(\/|$)/, /^\/middleware\.js$/, /^\/package(-lock)?\.json$/, /^\/vercel\.json$/, /^\/api\/[^/]+\.js$/];
+
 export const config = {}; // no matcher: run on every path
 
 export default async function middleware(request) {
   const url = new URL(request.url);
   const path = url.pathname.replace(/\/+$/, "") || "/";
 
+  if (HIDDEN.some((re) => re.test(path))) return new Response("Not found", { status: 404 });
   if (PUBLIC.has(path)) return next();
 
   const s = currentSession(request);

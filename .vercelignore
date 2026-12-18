@@ -5,3 +5,4 @@ tools
 supabase
 node_modules
 .gitignore
+legal/*.docx

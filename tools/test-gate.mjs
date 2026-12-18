@@ -43,6 +43,9 @@ r = await mw(req("/manual", { headers: { cookie: ck2 } })); ok(passes(r), "after
 r = await mw(req("/index.html", { headers: { cookie: ck2 } })); ok(passes(r), "after acceptance: index is served");
 r = await H.me(req("/api/me", { headers: { cookie: ck2 } })); const me = await r.json(); ok(me.company === "Alpha Builders" && me.accepted === true, "/api/me returns company + accepted");
 
+r = await mw(req("/lib/auth.js", { headers: { cookie: ck2 } })); ok(r.status === 404, "source files (/lib) are never served");
+r = await mw(req("/legal/content.mjs", { headers: { cookie: ck2 } })); ok(r.status === 404, "/legal is never served");
+r = await mw(req("/api/accept.js", { headers: { cookie: ck2 } })); ok(r.status === 404, "api source files are never served");
 // tampering / revocation / expiry
 const tampered = ck2.slice(0, -3) + "AAA";
 r = await mw(req("/manual", { headers: { cookie: tampered } })); ok(r.status === 302 && loc(r).includes("/login"), "tampered cookie rejected");

@@ -52,5 +52,5 @@ Edit `legal/content.mjs`, bump `VERSION`, then run `node _src/build_legal.mjs` (
 Everyone is asked to accept the new version at their next visit. The Word version: `node _src/build_docx.mjs` (needs `npm i docx`).
 
 ## 7. Local checks
-`node tools/test-gate.mjs` runs 28 checks of the gate logic with no network.
+`node tools/test-gate.mjs` runs 31 checks of the gate logic with no network.
 `python _src/build.py` regenerates `manual.html` from `_src/content.py`.
